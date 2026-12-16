@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="ja" data-view="1"><head><meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>昼休み野球 成績表</title>
+<link rel="icon" type="image/png" href="icon-512.png">
+<link rel="apple-touch-icon" href="icon.png">
+<meta name="apple-mobile-web-app-title" content="野球成績表">
+<meta name="theme-color" content="#3f8f3a">
+<meta name="claude:search" content="昼休みの草野球の個人成績表。選手ごとに打・投・HR・K・完封・猛打賞・逆パを数字で打ち込み、暗証番号で登録してみんなで共有する。シーズンを終了して保存し、シーズン一覧、部門別タイトル、全シーズンの合計・平均を見られる。芝生の緑と土の茶色を使った丸い文字のやわらかい画面で、一番良い数字に赤枠が付く。グラウンド風の成績表。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--grass:#3f8f3a;--grass2:#47993f;--deep:#2c6b28;--dirt:#d9a066;--cream:#fffaf0;--ink:#3b2a1a;--brown:#5a3413;--soft:#8a4f1f;--red:#e63b2e;--line:rgba(90,52,19,.25)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--grass) repeating-linear-gradient(90deg,var(--grass) 0 44px,var(--grass2) 44px 88px) fixed;color:var(--ink);font:16px/1.6 "M PLUS Rounded 1c",system-ui,sans-serif;overflow-x:clip;padding:16px 12px 140px}
+main{max-width:760px;margin:0 auto}
+h1{font-size:20px;color:#fff;font-weight:800;margin:4px 4px 14px;text-align:center;text-shadow:0 2px 0 #24561f}
+section{background:var(--dirt);border:3px solid #fff;border-radius:18px;padding:18px 14px;margin-bottom:22px;box-shadow:0 6px 0 rgba(0,0,0,.15)}
+h2{margin:0;font-size:26px;font-weight:800;color:#fff;text-shadow:0 2px 0 #8a5a2b;line-height:1.1}
+button{font:inherit;font-weight:800;color:var(--brown);background:var(--cream);border:2px solid #b97a3e;border-radius:22px;min-height:44px;padding:6px 16px;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid var(--deep);outline-offset:2px}
+.go{background:var(--grass);color:#fff;border-color:var(--deep)}
+.top{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.stamp{color:var(--brown);font-size:14px;flex:1 1 auto}@media(max-width:520px){.stamp{order:5;flex-basis:100%}}
+.ab{display:inline-flex;align-items:center;gap:10px;background:var(--cream);border-radius:16px;padding:8px 12px;margin:16px 0 6px}
+.ab span{color:var(--brown);font-weight:800}
+.ab .v{font:800 32px "M PLUS Rounded 1c",sans-serif;color:#fff;background:#c98a4b;border-color:#b97a3e;border-radius:14px;min-width:86px;padding:2px 12px}
+.num{font-weight:800}
+.scroll{overflow-x:auto}
+.tb{display:grid;gap:0;min-width:min(100%,var(--mw))}
+.tb .hd{text-align:center;font-weight:800;color:var(--brown);padding:10px 2px 2px}
+.tb .del{text-align:center;padding:2px}
+.tb .del button{border:0;background:transparent;color:var(--soft);min-height:36px;padding:2px 6px;font-size:14px;font-weight:500}
+.row{display:contents}
+.lab{color:var(--brown);font-weight:800;display:flex;align-items:center;padding-left:6px;font-size:16px}
+.lab,.c{border-top:1px solid var(--line)}
+.c{padding:6px 3px;text-align:center}
+.big .lab,.big .c{background:rgba(255,255,255,.16)}
+.big .lab{font-size:21px}
+.cell{width:100%;background:var(--cream);border:3px solid transparent;border-radius:12px;font:800 26px "M PLUS Rounded 1c",sans-serif;padding:7px 0;color:var(--ink)}
+.big .cell{font-size:38px;padding:12px 0}
+div.cell{cursor:default}
+.avg .cell{font-size:22px}.avg .big .cell{font-size:30px}
+.cell.best{border-color:var(--red);color:var(--red);background:#fff}
+.cell.dirty{border:3px dashed var(--deep)}
+.cell.sel{outline:3px solid var(--deep);outline-offset:1px}
+.rate{font-weight:800;font-size:16px;color:var(--soft);margin-top:2px}
+.note{color:#4a2c10;font-size:14px;margin:14px 2px}
+.add{display:flex;gap:10px;margin-top:6px}
+.add input{flex:1}
+input{font:inherit;font-size:16px;color:var(--ink);background:var(--cream);border:2px solid #b97a3e;border-radius:14px;min-height:48px;padding:6px 12px}
+.add button{background:var(--red);color:#fff;border-color:#b5281e;padding:6px 20px}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0 8px}
+.sub{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:6px;margin:26px 0 8px;padding-top:18px;border-top:2px dashed rgba(90,52,19,.45)}
+.sub h3{margin:0;color:#fff;font-size:21px;font-weight:800;text-shadow:0 2px 0 #8a5a2b}
+.sub small{color:var(--brown)}
+.ttl{background:var(--cream);border-radius:14px;padding:10px 12px;margin-top:10px}
+.tk{color:var(--deep);font-weight:800;font-size:18px;margin-bottom:4px}.tk small{color:var(--soft);font-weight:500;font-size:13px;margin-left:10px}
+.tr{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1.5fr) 3.5em;gap:8px;padding:5px 0;border-top:1px dashed var(--line)}
+.sn{color:var(--soft);font-size:14px}.tw{font-weight:800}.tv{text-align:right;color:var(--red);font-size:18px;font-weight:800}
+.foot{display:flex;flex-direction:column;align-items:center;gap:14px;margin-top:20px}
+#msg{position:fixed;left:50%;top:14px;transform:translateX(-50%);background:#fff;color:var(--deep);font-weight:800;border:3px solid var(--grass);padding:10px 18px;border-radius:16px;z-index:30;max-width:92vw}
+#sheet{position:fixed;left:0;right:0;bottom:0;background:var(--cream);border-top:5px solid var(--grass);padding:14px 14px calc(14px + env(safe-area-inset-bottom));z-index:20;box-shadow:0 -6px 20px rgba(0,0,0,.2)}
+#sheet .in{max-width:560px;margin:0 auto;display:grid;gap:10px}
+#shLabel{text-align:center;color:var(--brown);font-weight:800;font-size:18px}
+.shrow{display:grid;grid-template-columns:1fr 1.2fr 1fr;gap:10px}
+.shrow button{font-size:40px;min-height:76px;background:var(--grass);color:#fff;border-color:var(--deep);border-radius:18px}
+#shInput{font:800 38px "M PLUS Rounded 1c",sans-serif;text-align:center;min-height:76px}
+#dlg{position:fixed;inset:0;background:rgba(0,0,0,.5);display:grid;place-items:center;z-index:40;padding:16px}
+#dlg .box{background:var(--cream);border:4px solid var(--grass);border-radius:20px;padding:20px;width:min(420px,100%);display:grid;gap:12px}
+#dlg h4{margin:0;font-size:19px;color:var(--deep)}
+#dlg p{margin:0;color:var(--brown);font-size:15px;white-space:pre-line}
+#dlg .r{display:flex;gap:10px;justify-content:flex-end}
+.pn{border:0;background:transparent;padding:2px;min-height:36px;color:var(--brown);text-decoration:underline dotted;text-underline-offset:4px;border-radius:8px}
+.sact{display:flex;gap:8px;width:100%}.sact button{min-height:38px;font-size:14px;padding:4px 12px}
+.lg{background:var(--cream);border-radius:12px;padding:6px 12px;margin-top:6px;font-size:14px}.lg time{display:block;color:var(--soft);font-size:12px}
+#undo:disabled{opacity:.5}
+#pp{position:fixed;inset:0;background:var(--grass) repeating-linear-gradient(90deg,var(--grass) 0 44px,var(--grass2) 44px 88px);z-index:35;overflow:auto;padding:16px 8px 60px}
+.ppin{max-width:760px;margin:0 auto;background:var(--dirt);border:3px solid #fff;border-radius:18px;padding:16px 10px}
+.pph{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.pt{width:100%;border-collapse:collapse;background:var(--cream);border-radius:14px;overflow:hidden;font-size:14px;margin-top:6px}
+.pt th{background:#c98a4b;color:#fff;padding:6px 4px;white-space:nowrap}
+.pt td{padding:6px 4px;text-align:center;border-top:1px solid var(--line);font-weight:800;white-space:nowrap}
+.pt td small{display:block;font-size:11px;color:var(--soft)}
+.pt td.sn2{text-align:left;font-weight:500;color:var(--soft);white-space:normal;min-width:6em}
+.pt tr.cur td{background:#eef7e8}
+.bk{background:var(--cream);border-radius:14px;padding:10px 12px;margin-top:10px}
+.br{display:grid;grid-template-columns:minmax(0,7.5em) minmax(0,1fr) 2.6em;gap:8px;align-items:center;padding:3px 0}
+.bt{background:rgba(90,52,19,.12);border-radius:8px;height:18px;overflow:hidden}
+.bt i{display:block;height:100%;background:var(--grass);border-radius:8px}
+.br.top .bt i{background:var(--red)}
+.br .tv{font-size:16px;color:var(--ink)}.br.top .tv{color:var(--red)}
+#tdlg{position:fixed;inset:0;background:rgba(0,0,0,.5);display:grid;place-items:center;z-index:40;padding:16px;overflow:auto}
+#tdlg .box{background:var(--cream);border:4px solid var(--grass);border-radius:20px;padding:20px;width:min(420px,100%);display:grid;gap:10px}
+#tdlg h4{margin:0;font-size:19px;color:var(--deep)}#tdlg p{margin:0;color:var(--brown);font-size:14px}
+#tdlg .r{display:flex;gap:10px;justify-content:flex-end}
+#tIns label{display:grid;grid-template-columns:4.5em minmax(0,1fr);align-items:center;gap:8px;font-weight:800;color:var(--brown)}
+[hidden]{display:none!important}
+.vonly{display:none}
+html[data-view="1"] .vonly{display:block}
+html[data-view="1"] :is(#save,#abMinus,#abPlus,.add,#endSeason,.foot,.sact,#tName,.ed){display:none!important}
+html[data-view="1"] #abVal{pointer-events:none}
+@media(max-width:520px){body{padding-inline:6px}section{padding:14px 8px}.c{padding:5px 2px}.cell{font-size:20px}.big .cell{font-size:26px;padding:10px 0}.rate{font-size:13px}.lab{font-size:13px;padding-left:3px}.big .lab{font-size:17px}h2{font-size:23px}.avg .cell{font-size:16px}.avg .big .cell{font-size:19px;letter-spacing:-.03em}}
+</style></head><body>
+<main>
+<h1>昼休み野球</h1>
+<section>
+  <div class="top">
+    <h2>成績表</h2>
+    <button class="go" id="save">登録する</button>
+    <span class="stamp" id="stamp">読み込み中…</span>
+    <button id="reload">↻ 最新を取得</button>
+  </div>
+  <div class="ab"><span>打席</span><button id="abMinus">−6</button><button class="v" id="abVal">0</button><button id="abPlus">+6</button></div>
+  <div class="scroll"><div id="cur"></div></div>
+  <p class="note vonly">見るだけのページです。成績の打ち込みは、会社のWi-Fiから今までのページで行ってください。登録してから数分でここにも反映されます。</p>
+  <p class="note ed">数字をタップすると大きな「＋」「−」ボタンが出てくるので、そこで増減できます（直接数字を入力することもできます）。変えただけではまだ保存されません。「登録する」を押す（暗証番号が必要です）と保存されます。登録するときは、他の人がすでに登録した分と自動でまとめるので、違うマスを同時に入力していてもお互いの変更は消えません（同じマスを同時に変えたときだけ、後から登録した方が優先されます）。打・投は打席数に対する率も出します。投は数字が一番小さい人に、それ以外は一番大きい人に赤枠が付きます。</p>
+  <form class="add" id="addForm"><input id="addName" placeholder="選手を追加" maxlength="12" autocomplete="off"><button>追加</button></form>
+</section>
+
+<section>
+  <h2>シーズン集計</h2>
+  <div class="btns">
+    <button id="tglList">シーズン一覧を見る</button>
+    <button id="tglSum">合計・平均を見る</button>
+    <button id="tglTitle">タイトルを見る</button>
+    <button id="tglRec">歴代記録を見る</button>
+    <button class="go" id="endSeason">シーズンを終了して保存</button>
+  </div>
+  <p class="note"><span class="ed">「シーズンを終了して保存」を押すと、今の成績を1シーズン分の記録として保存し、成績表の数字が0に戻ります（選手はそのまま残ります）。打席数は300などキリの良い数でなくても構いません。保存には登録と同じ暗証番号が必要です。先に「登録する」で今の変更を保存しておいてください。</span>「シーズン一覧を見る」はシーズンごとに、「タイトルを見る」は終わったシーズンごとに各部門で一番だった人と、通算のタイトル数を出します。「歴代記録を見る」は1シーズンの記録のベスト3を出します。選手の名前を押すと、その人のシーズンごとの成績が見られます。「合計・平均を見る」は全シーズン（進行中の分も含む）の合計と1シーズンあたりの平均を出します。どちらも一番良い数字のマスに赤枠が付きます。</p>
+  <div id="sum" hidden></div>
+  <div id="titles" hidden></div>
+  <div id="list" hidden></div>
+  <div id="rec" hidden></div>
+</section>
+
+
+
+<div class="foot">
+  <button id="chgPin">暗証番号を変更する</button>
+  <button id="wipe">全データを消去する</button>
+</div>
+</main>
+
+<div id="msg" hidden></div>
+<div id="pp" hidden><div class="ppin"><div class="pph"><h2 id="ppName"></h2><button id="ppClose">閉じる</button></div><div id="ppBody"></div></div></div>
+<div id="tdlg" hidden><form class="box" id="tForm"><h4>タイトル名を変える</h4><p>空にすると最初の名前に戻ります。</p><div id="tIns"></div>
+  <div class="r"><button type="button" id="tNo">やめる</button><button class="go">保存する</button></div></form></div>
+<div id="sheet" hidden><div class="in">
+  <div id="shLabel"></div>
+  <div class="shrow"><button id="shMinus">−</button><input id="shInput" inputmode="numeric" pattern="[0-9]*"><button id="shPlus">＋</button></div>
+  <button id="shClose">閉じる</button>
+</div></div>
+<div id="dlg" hidden><form class="box" id="dlgForm">
+  <h4 id="dlgT"></h4><p id="dlgM"></p>
+  <input id="dlgIn" autocomplete="off">
+  <div class="r"><button type="button" id="dlgNo">やめる</button><button class="go" id="dlgOk">OK</button></div>
+</form></div>
+
+<script>
+{
+const STATS=[
+  {k:'da',l:'打',big:1,rate:1},
+  {k:'to',l:'投',big:1,rate:1,low:1},
+  {k:'hr',l:'HR'},{k:'k',l:'K'},{k:'kanpu',l:'完封'},{k:'moda',l:'猛打賞'},{k:'gyaku',l:'逆パ'}
+];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let titles={},logs=[],canUndo='',logN=10,ppName='';
+const VIEW=document.documentElement.dataset.view==='1';
+let config=null,players=[],seasons=[],dirty=new Set(),atBats=0,abDirty=false,pinOk=null,target=null;
+
+function toast(t){const m=$('msg');m.textContent=t;m.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>m.hidden=true,3500)}
+function pad(n){return String(n).padStart(2,'0')}
+function today(){const d=new Date();return d.getFullYear()+'/'+pad(d.getMonth()+1)+'/'+pad(d.getDate())}
+function stamp(){const d=new Date();return today()+' '+pad(d.getHours())+':'+pad(d.getMinutes())}
+function fmtAvg(x){return String(Math.round(x*10)/10)}
+function rate(v,ab){if(!ab)return '–';const r=v/ab;return r>=1?r.toFixed(3):r.toFixed(3).replace(/^0/,'')}
+
+function ask(title,msg,opt={}){
+  return new Promise(res=>{
+    $('dlgT').textContent=title;$('dlgM').textContent=msg||'';
+    const inp=$('dlgIn');inp.hidden=!opt.input;inp.value=opt.value||'';
+    inp.type=opt.input==='pin'?'password':'text';inp.inputMode=opt.input==='pin'?'numeric':'text';
+    $('dlgOk').textContent=opt.ok||'OK';$('dlg').hidden=false;
+    if(opt.input)setTimeout(()=>inp.focus(),30);
+    const done=v=>{$('dlg').hidden=true;$('dlgForm').onsubmit=null;$('dlgNo').onclick=null;res(v)};
+    $('dlgForm').onsubmit=e=>{e.preventDefault();done(opt.input?inp.value.trim():true)};
+    $('dlgNo').onclick=()=>done(null);
+  });
+}
+async function api(name,data){
+  const r=await fetch('api/'+name,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({pin:pinOk,...data})});
+  const j=await r.json().catch(()=>({error:'つながりませんでした'}));
+  if(r.status===403)pinOk=null;
+  if(!r.ok)throw new Error(j.error||'うまくいきませんでした');
+  return j;
+}
+async function needPin(){
+  if(pinOk!==null)return true;
+  const p=await ask('暗証番号','暗証番号を入れてください。',{input:'pin'});
+  if(p===null)return false;
+  pinOk=p;
+  try{await api('checkpin',{});return true}catch(e){toast(e.message);pinOk=null;return false}
+}
+function apply(s){
+  titles=s.titles||{};logs=s.log||[];canUndo=s.canUndo||'';
+  config={updatedAt:s.updatedAt,atBats:s.atBats};
+  if(!abDirty)atBats=Number(s.atBats)||0;
+  const old=new Map(players.map(p=>[p.id,p]));
+  players=(s.players||[]).map(x=>{const vals={};
+    STATS.forEach(st=>{vals[st.k]=dirty.has(x.id+'.'+st.k)&&old.has(x.id)?old.get(x.id).vals[st.k]:Number(x[st.k])||0});
+    return {id:x.id,name:x.name,order:x.order||0,vals}}).sort((a,b)=>a.order-b.order);
+  const ids=new Set(players.map(p=>p.id));[...dirty].forEach(d=>{if(!ids.has(d.split('.')[0]))dirty.delete(d)});
+  seasons=(s.seasons||[]).slice().sort((a,b)=>(b.order||0)-(a.order||0));
+  render();
+}
+
+/* ---- 表 ---- */
+function bestSet(vals,low){
+  const xs=vals.filter(v=>v!=null);if(!xs.length)return ()=>false;
+  const mx=Math.max(...xs),mn=Math.min(...xs);if(mx===mn)return ()=>false;
+  const b=low?mn:mx;return v=>v===b;
+}
+function table(cols,ab,o={}){
+  // cols: [{name,vals,id}]
+  const n=cols.length;
+  let h=`<div class="tb${o.avg?' avg':''}" style="grid-template-columns:minmax(44px,72px) repeat(${n},minmax(${n>4?62:0}px,1fr));--mw:${n>4?72+n*66:0}px">`;
+  h+='<div></div>'+cols.map(c=>`<div class="hd"><button class="pn" data-player="${esc(c.name)}">${esc(c.name)}</button></div>`).join('');
+  if(o.edit)h+='<div></div>'+cols.map(c=>`<div class="del"><button data-del="${esc(c.id)}">×削除</button></div>`).join('');
+  for(const s of STATS){
+    const vs=cols.map(c=>c.vals[s.k]??0);const isB=bestSet(vs,s.low);
+    h+=`<div class="row${s.big?' big':''}"><div class="lab">${s.l}</div>`;
+    h+=cols.map((c,i)=>{
+      const v=vs[i],show=o.avg?fmtAvg(v):String(v);
+      const cls='cell'+(isB(v)?' best':'')+(o.edit&&dirty.has(c.id+'.'+s.k)?' dirty':'')+(o.edit&&target&&target.id===c.id&&target.k===s.k?' sel':'');
+      const cell=o.edit?`<button class="${cls}" data-id="${esc(c.id)}" data-k="${s.k}">${show}</button>`:`<div class="${cls}">${show}</div>`;
+      const r=s.rate?`<div class="rate">${o.edit&&!ab?'–':rate(o.avg?c.tot[s.k]:v,o.avg?o.totAb:ab)}</div>`:'';
+      return `<div class="c">${cell}${r}</div>`;
+    }).join('');
+    h+='</div>';
+  }
+  return h+'</div>';
+}
+function renderCur(){
+  $('abVal').textContent=atBats;$('abVal').style.borderStyle=abDirty?'dashed':'';$('abVal').style.borderColor=abDirty?'var(--acc)':'';
+  $('cur').innerHTML=players.length?table(players.map(p=>({id:p.id,name:p.name,vals:p.vals})),atBats,{edit:!VIEW}):'<p class="note">選手がいません。</p>';
+  $('stamp').textContent=config&&config.updatedAt?config.updatedAt+' 登録':(config?'まだ登録なし':'読み込み中…');
+}
+function zero(){const o={};STATS.forEach(s=>o[s.k]=0);return o}
+function curHas(){return atBats>0||players.some(p=>STATS.some(s=>(p.vals[s.k]||0)>0))}
+function renderSum(){
+  const all=[...seasons.map(s=>({ab:s.atBats||0,players:s.players||[]}))];
+  if(curHas())all.push({ab:atBats,players:players.map(p=>({name:p.name,...p.vals}))});
+  const names=[];players.forEach(p=>names.push(p.name));
+  all.forEach(s=>s.players.forEach(p=>{if(!names.includes(p.name))names.push(p.name)}));
+  const tot={};names.forEach(n=>tot[n]=zero());
+  let ab=0;all.forEach(s=>{ab+=s.ab;s.players.forEach(p=>STATS.forEach(st=>tot[p.name][st.k]+=Number(p[st.k])||0))});
+  const k=all.length||1;
+  const cols=names.map(n=>({name:n,vals:tot[n],tot:tot[n]}));
+  const avg=names.map(n=>{const v={};STATS.forEach(s=>v[s.k]=tot[n][s.k]/k);return {name:n,vals:v,tot:tot[n]}});
+  $('sum').innerHTML=names.length?
+    `<div class="sub"><h3>合計</h3><small>打席合計 ${ab} ・ ${all.length}シーズン分（進行中含む）</small></div><div class="scroll">${table(cols,ab)}</div>`+
+    `<div class="sub"><h3>平均（1シーズンあたり）</h3><small>打席平均 ${fmtAvg(ab/k)}</small></div><div class="scroll">${table(avg,0,{avg:1,totAb:ab})}</div>`
+    :'<p class="note">まだ記録がありません。</p>';
+}
+function renderList(){
+  $('list').innerHTML=seasons.length?seasons.map(s=>{
+    const cols=(s.players||[]).map(p=>({name:p.name,vals:p}));
+    return `<div class="sub"><h3>${esc(s.name||'')}</h3><small>打席 ${Number(s.atBats)||0} ・ ${esc(s.date||'')}</small><span class="sact"><button data-ren="${esc(s.id)}">名前を変える</button><button data-sdel="${esc(s.id)}">消す</button></span></div><div class="scroll">${table(cols,Number(s.atBats)||0)}</div>`;
+  }).join(''):'<p class="note">保存したシーズンはまだありません。</p>';
+}
+function seasonWinners(s){
+  const ps=s.players||[];const out={};
+  STATS.forEach(st=>{const vs=ps.map(p=>Number(p[st.k])||0);const isB=bestSet(vs,st.low);
+    out[st.k]={names:ps.filter((p,i)=>isB(vs[i])).map(p=>p.name),v:vs.find(v=>isB(v))}});
+  return out;
+}
+function renderTitles(){
+  if(!seasons.length){$('titles').innerHTML='<p class="note">保存したシーズンがまだないので、タイトルはありません。</p>';return}
+  const W=seasons.map(s=>({s,w:seasonWinners(s)}));
+  const names=[];players.forEach(p=>names.push(p.name));
+  seasons.forEach(s=>(s.players||[]).forEach(p=>{if(!names.includes(p.name))names.push(p.name)}));
+  const cnt={};names.forEach(n=>{cnt[n]={sum:0};STATS.forEach(st=>cnt[n][st.k]=0)});
+  W.forEach(({w})=>STATS.forEach(st=>w[st.k].names.forEach(n=>{cnt[n][st.k]++;cnt[n].sum++})));
+  const n=names.length;
+  let h=`<div class="btns"><button id="tName">タイトル名を変える</button></div><div class="sub"><h3>通算タイトル数</h3><small>${seasons.length}シーズン分（終わったシーズンだけ）</small></div><div class="scroll">`;
+  h+=`<div class="tb" style="grid-template-columns:minmax(44px,72px) repeat(${n},minmax(${n>4?62:0}px,1fr));--mw:${n>4?72+n*66:0}px">`;
+  h+='<div></div>'+names.map(x=>`<div class="hd"><button class="pn" data-player="${esc(x)}">${esc(x)}</button></div>`).join('');
+  for(const r of [{k:'sum',l:'合計',big:1},...STATS]){
+    const vs=names.map(x=>cnt[x][r.k]);const isB=bestSet(vs,false);
+    h+=`<div class="row${r.big?' big':''}"><div class="lab">${r.l}</div>`+vs.map(v=>`<div class="c"><div class="cell${isB(v)?' best':''}">${v}</div></div>`).join('')+'</div>';
+  }
+  h+='</div></div>';
+  h+=`<div class="sub"><h3>部門別のタイトル</h3><small>同じ数字のときは両方がタイトル</small></div>`;
+  h+=STATS.map(st=>`<div class="ttl"><div class="tk">${esc(titles[st.k]||st.l)}<small>${st.l}・${st.low?'一番少ない人':'一番多い人'}</small></div>`+
+    W.map(({s,w})=>{const x=w[st.k];return `<div class="tr"><span class="sn">${esc(s.name||'')}</span><span class="tw">${x.names.length?x.names.map(esc).join('・'):'なし'}</span><span class="tv num">${x.names.length?x.v:''}</span></div>`}).join('')+'</div>').join('');
+  $('titles').innerHTML=h;
+}
+function render(){renderLog();if(!$('rec').hidden)renderRec();if(!$('pp').hidden&&ppName)renderPlayer(ppName);renderCur();if(!$('titles').hidden)renderTitles();if(!$('sum').hidden)renderSum();if(!$('list').hidden)renderList()}
+
+/* ---- 読み込み ---- */
+async function load(){
+  const tm=setTimeout(()=>toast('読み込みに時間がかかっています…'),10000);
+  try{
+    const r=await fetch(VIEW?'state.json':'api/state',{cache:'no-store'});clearTimeout(tm);
+    if(!r.ok)throw new Error(r.status);
+    apply(await r.json());
+  }catch(e){clearTimeout(tm);toast('読み込めませんでした。もう一度「最新を取得」を押してください');console.error(e)}
+}
+
+/* ---- 入力パネル ---- */
+function curVal(){if(!target)return 0;if(target.ab)return atBats;const p=players.find(p=>p.id===target.id);return p?p.vals[target.k]:0}
+function setVal(v){
+  v=Math.max(0,Math.floor(Number(v)||0));
+  if(target.ab){if(v!==atBats){atBats=v;abDirty=true}}
+  else{const p=players.find(p=>p.id===target.id);if(!p)return;if(p.vals[target.k]!==v){p.vals[target.k]=v;dirty.add(p.id+'.'+target.k)}}
+  $('shInput').value=v;renderCur();
+}
+function openSheet(t){
+  target=t;const lab=t.ab?'打席':(players.find(p=>p.id===t.id)?.name||'')+' ・ '+STATS.find(s=>s.k===t.k).l;
+  $('shLabel').textContent=lab;$('shInput').value=curVal();$('sheet').hidden=false;renderCur();
+}
+$('shMinus').onclick=()=>setVal(curVal()-1);
+$('shPlus').onclick=()=>setVal(curVal()+1);
+$('shInput').oninput=e=>{if(e.target.value!=='')setVal(e.target.value)};
+$('shClose').onclick=()=>{$('sheet').hidden=true;target=null;renderCur()};
+$('cur').onclick=async e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.del){
+    const p=players.find(p=>p.id===b.dataset.del);if(!p)return;
+    if(!await ask('選手を削除',`「${p.name}」を成績表から外します。保存済みのシーズンの記録は残ります。`,{ok:'削除する'}))return;
+    if(!await needPin())return;
+    try{if(target&&target.id===p.id)$('shClose').onclick();apply(await api('deletePlayer',{id:p.id}));toast('削除しました')}
+    catch(err){toast(err.message)}
+    return;
+  }
+  if(b.dataset.id)openSheet({id:b.dataset.id,k:b.dataset.k});
+};
+$('abVal').onclick=()=>openSheet({ab:1});
+$('abMinus').onclick=()=>{target={ab:1};setVal(atBats-6);$('shInput').value=atBats};
+$('abPlus').onclick=()=>{target={ab:1};setVal(atBats+6);$('shInput').value=atBats};
+
+/* ---- 登録 ---- */
+async function saveAll(){
+  if(!dirty.size&&!abDirty){toast('変えたところはありません');return}
+  if(!await needPin())return;
+  try{
+    const changes={};dirty.forEach(d=>{const [id,k]=d.split('.');const p=players.find(p=>p.id===id);if(p)(changes[id]=changes[id]||{})[k]=p.vals[k]});
+    const s=await api('save',{changes,atBats:abDirty?atBats:null});
+    dirty.clear();abDirty=false;apply(s);toast('登録しました');
+  }catch(e){toast(e.message==='暗証番号が違います'?e.message:'登録できませんでした。もう一度押してください')}
+}
+$('save').onclick=saveAll;
+$('reload').onclick=async()=>{await load();toast(dirty.size||abDirty?'最新を取得しました（まだ登録していない変更は残しています）':'最新を取得しました')};
+
+$('addForm').onsubmit=async e=>{
+  e.preventDefault();const name=$('addName').value.trim();if(!name)return;
+  if(players.some(p=>p.name===name)){toast('同じ名前の選手がいます');return}
+  if(!await needPin())return;
+  try{apply(await api('addPlayer',{name}));$('addName').value='';toast(name+' を追加しました')}
+  catch(err){toast(err.message)}
+};
+
+/* ---- 変更の記録 ---- */
+function renderLog(){}
+
+/* ---- シーズンの名前変更・削除 ---- */
+$('list').onclick=async e=>{
+  const b=e.target.closest('button');if(!b)return;
+  const s=seasons.find(x=>x.id===(b.dataset.ren||b.dataset.sdel));if(!s)return;
+  if(b.dataset.ren){
+    const n=await ask('シーズンの名前を変える','新しい名前',{input:'text',value:s.name,ok:'変える'});
+    if(!n||n===s.name)return;if(!await needPin())return;
+    try{apply(await api('renameSeason',{id:s.id,name:n}));toast('名前を変えました')}catch(err){toast(err.message)}
+  }else{
+    if(!await ask('シーズンを消す',`「${s.name}」の記録を消します。合計・平均・タイトル・歴代記録からも外れます。\n消すと元に戻せません。`,{ok:'消す'}))return;
+    if(!await needPin())return;
+    try{apply(await api('deleteSeason',{id:s.id}));toast('消しました')}catch(err){toast(err.message)}
+  }
+};
+
+/* ---- タイトル名 ---- */
+$('titles').addEventListener('click',e=>{
+  if(!e.target.closest('#tName'))return;
+  $('tIns').innerHTML=STATS.map(s=>`<label>${s.l}<input data-t="${s.k}" maxlength="16" value="${esc(titles[s.k]||'')}"></label>`).join('');
+  $('tdlg').hidden=false;
+});
+$('tNo').onclick=()=>$('tdlg').hidden=true;
+$('tForm').onsubmit=async e=>{
+  e.preventDefault();const t={};document.querySelectorAll('#tIns input').forEach(i=>t[i.dataset.t]=i.value.trim());
+  $('tdlg').hidden=true;if(!await needPin())return;
+  try{apply(await api('setTitles',{titles:t}));toast('タイトル名を変えました')}catch(err){toast(err.message)}
+};
+
+/* ---- 歴代記録 ---- */
+function renderRec(){
+  if(!seasons.length){$('rec').innerHTML='<p class="note">保存したシーズンがまだありません。</p>';return}
+  const asc=seasons.slice().sort((a,b)=>(a.order||0)-(b.order||0));
+  $('rec').innerHTML='<div class="sub"><h3>歴代記録（1シーズン）</h3><small>終わったシーズンの中のベスト3</small></div>'+STATS.map(st=>{
+    const all=[];asc.forEach(s=>(s.players||[]).forEach(p=>all.push({name:p.name,v:Number(p[st.k])||0,s:s.name})));
+    all.sort((a,b)=>st.low?a.v-b.v:b.v-a.v);
+    return `<div class="ttl"><div class="tk">${esc(titles[st.k]||st.l)}<small>${st.l}・${st.low?'少ない順':'多い順'}</small></div>`+
+      all.slice(0,3).map((x,i)=>`<div class="tr"><span class="sn">${i+1}位　${esc(x.s)}</span><span class="tw"><button class="pn" data-player="${esc(x.name)}">${esc(x.name)}</button></span><span class="tv num">${x.v}</span></div>`).join('')+'</div>';
+  }).join('');
+}
+$('tglRec').onclick=()=>{const h=!$('rec').hidden;$('rec').hidden=h;$('tglRec').textContent=h?'歴代記録を見る':'歴代記録を閉じる';if(!h)renderRec()};
+
+/* ---- 選手のページ ---- */
+function renderPlayer(n){
+  $('ppName').textContent=n;
+  const rows=seasons.slice().sort((a,b)=>(a.order||0)-(b.order||0)).filter(s=>(s.players||[]).some(p=>p.name===n))
+    .map(s=>({name:s.name,ab:Number(s.atBats)||0,p:s.players.find(p=>p.name===n)}));
+  const cp=players.find(p=>p.name===n);
+  if(cp&&curHas())rows.push({name:'進行中',ab:atBats,p:{name:n,...cp.vals},cur:1});
+  if(!rows.length){$('ppBody').innerHTML='<p class="note">まだ記録がありません。</p>';return}
+  const tc={};let ts=0;
+  seasons.forEach(s=>{const w=seasonWinners(s);STATS.forEach(st=>{if(w[st.k].names.includes(n)){tc[st.k]=(tc[st.k]||0)+1;ts++}})});
+  let h=`<p class="note">${rows.length}シーズン分 ・ タイトル ${ts}個${ts?'（'+STATS.filter(st=>tc[st.k]).map(st=>esc(titles[st.k]||st.l)+(tc[st.k]>1?'×'+tc[st.k]:'')).join('、')+'）':''}</p>`;
+  h+='<div class="scroll"><table class="pt"><thead><tr><th>シーズン</th><th>打席</th>'+STATS.map(st=>`<th>${st.l}</th>`).join('')+'</tr></thead><tbody>'+
+    rows.map(r=>`<tr${r.cur?' class="cur"':''}><td class="sn2">${esc(r.name)}</td><td>${r.ab}</td>`+STATS.map(st=>{const v=Number(r.p[st.k])||0;return `<td>${v}${st.rate?`<small>${rate(v,r.ab)}</small>`:''}</td>`}).join('')+'</tr>').join('')+'</tbody></table></div>';
+  h+='<div class="sub"><h3>シーズンごとの移り変わり</h3><small>赤い棒が一番良かったシーズン</small></div>';
+  h+=STATS.map(st=>{
+    const vs=rows.map(r=>Number(r.p[st.k])||0),mx=Math.max(1,...vs),b=st.low?Math.min(...vs):Math.max(...vs),same=Math.min(...vs)===Math.max(...vs);
+    return `<div class="bk"><div class="tk">${st.l}<small>${st.low?'少ないほど良い':'多いほど良い'}</small></div>`+
+      rows.map((r,i)=>`<div class="br${!same&&vs[i]===b?' top':''}"><span class="sn">${esc(r.name)}</span><span class="bt"><i style="width:${vs[i]/mx*100}%"></i></span><span class="tv num">${vs[i]}</span></div>`).join('')+'</div>';
+  }).join('');
+  $('ppBody').innerHTML=h;
+}
+function openPlayer(n){ppName=n;renderPlayer(n);$('pp').hidden=false;$('pp').scrollTop=0}
+$('ppClose').onclick=()=>{$('pp').hidden=true;ppName=''};
+document.addEventListener('click',e=>{const b=e.target.closest('.pn');if(b)openPlayer(b.dataset.player)});
+
+/* ---- シーズン ---- */
+$('tglTitle').onclick=()=>{const h=!$('titles').hidden;$('titles').hidden=h;$('tglTitle').textContent=h?'タイトルを見る':'タイトルを閉じる';if(!h)renderTitles()};
+$('tglList').onclick=()=>{const h=!$('list').hidden;$('list').hidden=h;$('tglList').textContent=h?'シーズン一覧を見る':'シーズン一覧を閉じる';if(!h)renderList()};
+$('tglSum').onclick=()=>{const h=!$('sum').hidden;$('sum').hidden=h;$('tglSum').textContent=h?'合計・平均を見る':'合計・平均を閉じる';if(!h)renderSum()};
+$('endSeason').onclick=async()=>{
+  if(dirty.size||abDirty){toast('先に「登録する」で今の変更を保存してください');return}
+  const name=await ask('シーズンを終了して保存','このシーズンの名前（そのままでOK）',{input:'text',value:today()+' 終了分',ok:'保存して0に戻す'});
+  if(!name)return;
+  if(!await needPin())return;
+  try{apply(await api('endSeason',{name}));toast('シーズンを保存しました')}
+  catch(e){toast(e.message)}
+};
+
+$('chgPin').onclick=async()=>{
+  const o=await ask('暗証番号を変更','今の暗証番号',{input:'pin'});if(o===null)return;
+  const n=await ask('暗証番号を変更','新しい暗証番号',{input:'pin'});if(!n)return;
+  pinOk=o;
+  try{await api('changePin',{newPin:n});pinOk=n;toast('暗証番号を変えました')}
+  catch(e){toast(e.message)}
+};
+$('wipe').onclick=async()=>{
+  const w=await ask('全データを消去','選手・今の成績・保存したシーズンを全部消します。元に戻せません。\n本当に消すときは「消去」と入れてください。',{input:'text',ok:'消去する'});
+  if(w!=='消去'){if(w!==null)toast('「消去」と入れたときだけ消します');return}
+  if(!await needPin())return;
+  try{dirty.clear();abDirty=false;apply(await api('wipe',{}));toast('全部消しました')}
+  catch(e){toast(e.message)}
+};
+
+renderCur();
+load();
+}
+</script>
+</body></html>
