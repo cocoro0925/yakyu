@@ -1,1 +1,261 @@
-{"atBats":0,"updatedAt":"2026/12/16 12:49","players":[{"id":"p1","name":"小林","order":1,"da":0,"to":0,"hr":0,"k":0,"kanpu":0,"moda":0,"gyaku":0},{"id":"p2","name":"芦田","order":2,"da":0,"to":0,"hr":0,"k":0,"kanpu":0,"moda":0,"gyaku":0},{"id":"p3","name":"辰野","order":3,"da":0,"to":0,"hr":0,"k":0,"kanpu":0,"moda":0,"gyaku":0},{"id":"p4","name":"まー","order":4,"da":0,"to":0,"hr":0,"k":0,"kanpu":0,"moda":0,"gyaku":0}],"seasons":[{"id":"s4","name":"シーズン4","date":"2026/09/12","atBats":303,"order":4,"players":[{"name":"小林","da":105,"to":89,"hr":18,"k":30,"kanpu":8,"moda":4,"gyaku":0},{"name":"芦田","da":101,"to":110,"hr":23,"k":13,"kanpu":5,"moda":6,"gyaku":0},{"name":"辰野","da":97,"to":117,"hr":12,"k":10,"kanpu":4,"moda":2,"gyaku":0},{"name":"まー","da":101,"to":87,"hr":19,"k":35,"kanpu":4,"moda":2,"gyaku":0}]},{"id":"s5","name":"シーズン5","date":"2026/09/12","atBats":300,"order":5,"players":[{"name":"小林","da":133,"to":84,"hr":22,"k":32,"kanpu":11,"moda":14,"gyaku":0},{"name":"芦田","da":115,"to":131,"hr":31,"k":11,"kanpu":1,"moda":10,"gyaku":1},{"name":"辰野","da":75,"to":134,"hr":19,"k":2,"kanpu":1,"moda":2,"gyaku":7},{"name":"まー","da":124,"to":97,"hr":24,"k":27,"kanpu":3,"moda":12,"gyaku":2}]},{"id":"s6","name":"シーズン6","date":"2026/09/12","atBats":294,"order":6,"players":[{"name":"小林","da":127,"to":96,"hr":19,"k":36,"kanpu":8,"moda":8,"gyaku":2},{"name":"芦田","da":111,"to":127,"hr":21,"k":8,"kanpu":5,"moda":7,"gyaku":6},{"name":"辰野","da":80,"to":133,"hr":11,"k":4,"kanpu":1,"moda":2,"gyaku":8},{"name":"まー","da":129,"to":91,"hr":21,"k":32,"kanpu":2,"moda":8,"gyaku":2}]},{"id":"s7","name":"2026/12/16 終了分","date":"2026/12/16","atBats":300,"order":7,"players":[{"name":"小林","da":148,"to":92,"hr":28,"k":26,"kanpu":6,"moda":16,"gyaku":0},{"name":"芦田","da":121,"to":139,"hr":25,"k":7,"kanpu":0,"moda":8,"gyaku":2},{"name":"辰野","da":95,"to":142,"hr":17,"k":3,"kanpu":2,"moda":3,"gyaku":3},{"name":"まー","da":127,"to":117,"hr":23,"k":32,"kanpu":3,"moda":11,"gyaku":3}]}],"titles":{"da":"首位打者","to":"最優秀防御率","hr":"本塁打王","k":"奪三振王","kanpu":"最多完封","moda":"最多猛打賞","gyaku":"逆パ王"}}
+{
+ "atBats": 6,
+ "updatedAt": "2026/12/18 12:56",
+ "players": [
+  {
+   "id": "p1",
+   "name": "小林",
+   "order": 1,
+   "da": 3,
+   "to": 1,
+   "hr": 0,
+   "k": 1,
+   "kanpu": 0,
+   "moda": 0,
+   "gyaku": 0
+  },
+  {
+   "id": "p2",
+   "name": "芦田",
+   "order": 2,
+   "da": 1,
+   "to": 2,
+   "hr": 1,
+   "k": 0,
+   "kanpu": 0,
+   "moda": 0,
+   "gyaku": 0
+  },
+  {
+   "id": "p3",
+   "name": "辰野",
+   "order": 3,
+   "da": 2,
+   "to": 1,
+   "hr": 2,
+   "k": 0,
+   "kanpu": 0,
+   "moda": 0,
+   "gyaku": 0
+  },
+  {
+   "id": "p4",
+   "name": "まー",
+   "order": 4,
+   "da": 1,
+   "to": 2,
+   "hr": 0,
+   "k": 0,
+   "kanpu": 0,
+   "moda": 0,
+   "gyaku": 0
+  }
+ ],
+ "seasons": [
+  {
+   "id": "s4",
+   "name": "シーズン4",
+   "date": "2026/09/12",
+   "atBats": 303,
+   "order": 4,
+   "players": [
+    {
+     "name": "小林",
+     "da": 105,
+     "to": 89,
+     "hr": 18,
+     "k": 30,
+     "kanpu": 8,
+     "moda": 4,
+     "gyaku": 0
+    },
+    {
+     "name": "芦田",
+     "da": 101,
+     "to": 110,
+     "hr": 23,
+     "k": 13,
+     "kanpu": 5,
+     "moda": 6,
+     "gyaku": 0
+    },
+    {
+     "name": "辰野",
+     "da": 97,
+     "to": 117,
+     "hr": 12,
+     "k": 10,
+     "kanpu": 4,
+     "moda": 2,
+     "gyaku": 0
+    },
+    {
+     "name": "まー",
+     "da": 101,
+     "to": 87,
+     "hr": 19,
+     "k": 35,
+     "kanpu": 4,
+     "moda": 2,
+     "gyaku": 0
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "name": "シーズン5",
+   "date": "2026/09/12",
+   "atBats": 300,
+   "order": 5,
+   "players": [
+    {
+     "name": "小林",
+     "da": 133,
+     "to": 84,
+     "hr": 22,
+     "k": 32,
+     "kanpu": 11,
+     "moda": 14,
+     "gyaku": 0
+    },
+    {
+     "name": "芦田",
+     "da": 115,
+     "to": 131,
+     "hr": 31,
+     "k": 11,
+     "kanpu": 1,
+     "moda": 10,
+     "gyaku": 1
+    },
+    {
+     "name": "辰野",
+     "da": 75,
+     "to": 134,
+     "hr": 19,
+     "k": 2,
+     "kanpu": 1,
+     "moda": 2,
+     "gyaku": 7
+    },
+    {
+     "name": "まー",
+     "da": 124,
+     "to": 97,
+     "hr": 24,
+     "k": 27,
+     "kanpu": 3,
+     "moda": 12,
+     "gyaku": 2
+    }
+   ]
+  },
+  {
+   "id": "s6",
+   "name": "シーズン6",
+   "date": "2026/09/12",
+   "atBats": 294,
+   "order": 6,
+   "players": [
+    {
+     "name": "小林",
+     "da": 127,
+     "to": 96,
+     "hr": 19,
+     "k": 36,
+     "kanpu": 8,
+     "moda": 8,
+     "gyaku": 2
+    },
+    {
+     "name": "芦田",
+     "da": 111,
+     "to": 127,
+     "hr": 21,
+     "k": 8,
+     "kanpu": 5,
+     "moda": 7,
+     "gyaku": 6
+    },
+    {
+     "name": "辰野",
+     "da": 80,
+     "to": 133,
+     "hr": 11,
+     "k": 4,
+     "kanpu": 1,
+     "moda": 2,
+     "gyaku": 8
+    },
+    {
+     "name": "まー",
+     "da": 129,
+     "to": 91,
+     "hr": 21,
+     "k": 32,
+     "kanpu": 2,
+     "moda": 8,
+     "gyaku": 2
+    }
+   ]
+  },
+  {
+   "id": "s7",
+   "name": "2026/12/16 終了分",
+   "date": "2026/12/16",
+   "atBats": 300,
+   "order": 7,
+   "players": [
+    {
+     "name": "小林",
+     "da": 148,
+     "to": 92,
+     "hr": 28,
+     "k": 26,
+     "kanpu": 6,
+     "moda": 16,
+     "gyaku": 0
+    },
+    {
+     "name": "芦田",
+     "da": 121,
+     "to": 139,
+     "hr": 25,
+     "k": 7,
+     "kanpu": 0,
+     "moda": 8,
+     "gyaku": 2
+    },
+    {
+     "name": "辰野",
+     "da": 95,
+     "to": 142,
+     "hr": 17,
+     "k": 3,
+     "kanpu": 2,
+     "moda": 3,
+     "gyaku": 3
+    },
+    {
+     "name": "まー",
+     "da": 127,
+     "to": 117,
+     "hr": 23,
+     "k": 32,
+     "kanpu": 3,
+     "moda": 11,
+     "gyaku": 3
+    }
+   ]
+  }
+ ],
+ "titles": {
+  "da": "首位打者",
+  "to": "最優秀防御率",
+  "hr": "本塁打王",
+  "k": "奪三振王",
+  "kanpu": "最多完封",
+  "moda": "最多猛打賞",
+  "gyaku": "逆パ王"
+ }
+}
